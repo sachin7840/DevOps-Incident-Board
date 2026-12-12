@@ -23,6 +23,11 @@ The application is a single Go binary with no third-party Go dependencies. All r
 │   └── templates/
 │       └── index.html           # Go html/template dashboard page
 ├── docs/
+│   ├── images/
+│   │   ├── dashboard-overview.png
+│   │   ├── incident-queue-timeline.png
+│   │   ├── endpoints-modal.png
+│   │   └── report-incident-modal.png
 │   ├── code-structure.md
 │   └── ui-guide.md
 ├── Dockerfile                   # Multi-stage build (golang:1.22-alpine -> alpine:3.20)
@@ -71,3 +76,4 @@ flowchart LR
 
 ### `web/`
 - Server-side rendered initial HTML via Go's `html/template`, enhanced on the client by `web/static/js/app.js` for filtering, modal forms, and readiness toggling without any frontend build step.
+

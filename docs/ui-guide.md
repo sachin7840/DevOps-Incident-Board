@@ -2,34 +2,30 @@
 
 The web interface is served on `/` (default port `8080`) and styled in `web/static/css/style.css` using a dark slate theme (`#090d16` background with `#111827` cards) and color-coded severity/status badges.
 
-## Layout Breakdown
+## 1. Header, Lifecycle Banner & Summary Cards
 
-### 1. Top Navigation Bar
-- **Brand block** on the left showing `DevOps Incident Board` (`v1.0.0`).
-- **Probe status badge** showing `SYSTEM HEALTHY (/ready: 200)` in green when ready, switching to red `(/ready: 503)` when toggled.
-- **Action buttons** on the right:
-  - `Endpoints`: opens a modal listing `/health`, `/ready`, `/metrics`, and `/api/incidents` with direct links.
-  - `Toggle Probe Readiness`: calls `/api/toggle-readiness` so you can test Kubernetes readiness probe failures live.
-  - `+ Report Incident`: opens the incident creation modal.
+![Dashboard Overview](images/dashboard-overview.png)
 
-### 2. Lifecycle Banner & Summary Metric Cards
-- A short workflow banner explains the incident lifecycle (`Open -> Investigating -> Mitigated -> Resolved`).
-- Four clickable metric cards sit across the top of the workspace:
-  - **Critical SEV-1 Outages** (filters to `SEV-1` when clicked)
-  - **Active Open Incidents** (filters to active non-resolved incidents)
-  - **Resolved (24h)** (filters to resolved incidents)
-  - **Total Tracked** (resets filter to all incidents)
+- **Top Navigation Bar**: displays the application title, live readiness badge (`SYSTEM HEALTHY (/ready: 200)` in green, switching to red on `503`), and action buttons (`Endpoints`, `Toggle Probe Readiness`, and `+ Report Incident`).
+- **Lifecycle Banner**: summarizes the incident workflow (`Open -> Investigating -> Mitigated -> Resolved`).
+- **Summary Metric Cards**: four clickable cards (`Critical SEV-1 Outages`, `Active Open Incidents`, `Resolved (24h)`, and `Total Tracked`) that filter the incident queue directly.
 
-### 3. Main Two-Column Workspace
-- **Left Panel — Active Incident Queue**:
-  - Filter chips (`All Incidents`, `SEV-1 Critical`, `Open / Active`, `Investigating`, `Resolved`) stay synced with the metric cards.
-  - Each incident card displays its ID and affected service (for example `INC-809123 • payment-gateway`), title, severity and status badges, description, assignee, and last updated timestamp.
-  - Clicking any incident card opens the **Update Incident Status** modal pre-filled with that incident's current values.
-- **Right Panel — SRE Live Timeline & Activity**:
-  - Displays a chronological feed of timeline events across incidents (`created`, `status_change`, `severity_change`, and manual investigation notes) with author and timestamp.
+## 2. Incident Queue & Live Activity Stream
 
-### 4. Interactive Modals
-- **Report New Incident**: captures Title, Severity (`SEV-1`–`SEV-4`), Affected Microservice, On-Call Assignee, and Description, then submits `POST /api/incidents`.
-- **Update Incident Status**: allows changing Status, Severity, Assignee, and adding a Timeline Update Note via `PUT /api/incidents/{id}`.
-- **Endpoints Modal**: quick-reference links to test `/health`, `/ready`, `/metrics`, and `/api/incidents` directly in new tabs.
+![Incident Queue and Live Timeline](images/incident-queue-timeline.png)
 
+- **Active Incident Queue (Left)**: filter chips stay synced with the summary cards. Each card shows the incident ID and service, title, severity/status badges, description, assignee, and last updated timestamp. Clicking any card opens the Update Incident modal.
+- **SRE Live Timeline & Activity (Right)**: chronological stream of creation events, status/severity changes, and investigation notes across incidents.
+
+## 3. Endpoints Reference Modal
+
+![Active Kubernetes and REST API Endpoints](images/endpoints-modal.png)
+
+- Opens from the `Endpoints` button in the header and provides quick links to `/health`, `/ready`, `/metrics`, and `/api/incidents`.
+
+## 4. Report New Incident Modal
+
+![Report New Incident Modal](images/report-incident-modal.png)
+
+- Opens from `+ Report Incident` to create an incident (`POST /api/incidents`) with title, severity (`SEV-1`–`SEV-4`), affected service, assignee, and description.
+- Clicking an existing incident card opens a similar **Update Incident Status** modal (`PUT /api/incidents/{id}`) to change status/severity/assignee or append a timeline note.

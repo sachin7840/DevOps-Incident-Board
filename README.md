@@ -2,10 +2,16 @@
 
 A lightweight incident management web app built with Go (`net/http` and `html/template`) and vanilla HTML/CSS/JS. It includes an interactive dashboard, a JSON-backed store, Kubernetes liveness/readiness probes, and a Prometheus `/metrics` endpoint.
 
+## Preview
+
+![Dashboard Overview](docs/images/dashboard-overview.png)
+
+![Incident Queue and Live Timeline](docs/images/incident-queue-timeline.png)
+
 ## Documentation
 
 - [Code Structure & Architecture](docs/code-structure.md) — folder layout, Go package responsibilities, and request/data flow.
-- [UI Overview](docs/ui-guide.md) — breakdown of the dashboard layout, filters, probe simulator, and modals.
+- [UI Overview](docs/ui-guide.md) — dashboard walkthrough with screenshots of the queue, timeline, and modals.
 
 ## Features
 
@@ -33,7 +39,7 @@ go build -o opsboard ./cmd/server
 ./opsboard
 ```
 
-Then open `http://<host>:8080/` in your browser (using your machine's address or loop-back address on port `8080`).
+Then open `http://<host>:8080/` in your browser on port `8080`.
 
 ## Container Build & Deployment
 
@@ -45,7 +51,7 @@ The [Dockerfile](Dockerfile) builds a multi-stage `alpine:3.20` image running as
 docker build -t devops-incident-board:v1.0.0 .
 ```
 
-For multi-architecture clusters (for example `amd64` nodes and `arm64` nodes):
+For multi-architecture clusters (`amd64` and `arm64` nodes):
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 -t <registry>/devops-incident-board:v1.0.0 --push .
