@@ -11,18 +11,16 @@ A lightweight incident management web app built with Go (`net/http` and `html/te
 
 - Create, filter, and update incidents (`SEV-1` to `SEV-4`) across statuses (`Open`, `Investigating`, `Mitigated`, `Resolved`).
 - Automatic timeline entries whenever an incident is created or its status, severity, or notes are updated.
-- Thread-safe in-memory store persisted to a local JSON file (`incidents.json`), seeded with sample data on first startup.
+- Thread-safe in-memory store persisted to a JSON file (`DATA_FILE`), seeded with sample data on first startup.
 - Kubernetes `/health` and `/ready` endpoints, plus a readiness toggle in the UI to test `503 Service Unavailable` behavior.
 - Prometheus metrics exported in text exposition format at `/metrics`.
 
 ## Prerequisites
 
-- Go 1.22+ (to run or build locally), or
-- Docker (to run in a container)
+- Go 1.22+ (for local builds), or
+- Docker / OCI container runtime (for Docker, Minikube, AWS EKS, or GCP GKE / Cloud Run)
 
-## Quick Start
-
-### Run locally with Go
+## Running Locally with Go
 
 ```bash
 go run ./cmd/server
@@ -35,36 +33,59 @@ go build -o opsboard ./cmd/server
 ./opsboard
 ```
 
-Open `http://localhost:8080/` in your browser.
+Then open `http://<host>:8080/` in your browser (using your machine's address or loop-back address on port `8080`).
 
-### Run with Docker
+## Container Build & Deployment
 
-Build the image:
+The [Dockerfile](Dockerfile) builds a multi-stage `alpine:3.20` image running as non-root UID `10001` (`USER 10001:10001`) and listening on `0.0.0.0:${PORT}` (`8080` by default). It can be deployed unchanged on Docker, Minikube, AWS EKS, or GCP.
+
+### Build the image
 
 ```bash
 docker build -t devops-incident-board:v1.0.0 .
 ```
 
-Start the container with a named volume so incident updates persist across restarts:
+For multi-architecture clusters (for example `amd64` nodes and `arm64` nodes):
+
+```bash
+docker buildx build --platform linux/amd64,linux/arm64 -t <registry>/devops-incident-board:v1.0.0 --push .
+```
+
+### Run as a container
 
 ```bash
 docker run -d -p 8080:8080 -v opsboard-data:/app/data --name devops-board devops-incident-board:v1.0.0
 ```
 
-Check container status and endpoints:
+### Verify endpoints
+
+Replace `<host>` with your container host, Minikube IP, Ingress/LoadBalancer hostname, or Cloud Run URL:
 
 ```bash
-docker ps
-curl http://localhost:8080/health
-curl http://localhost:8080/ready
+curl http://<host>:8080/health
+curl http://<host>:8080/ready
+curl http://<host>:8080/metrics
+```
+
+### Kubernetes Probes (Minikube / EKS / GKE)
+
+```yaml
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8080
 ```
 
 ## Configuration
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `PORT` | `8080` | HTTP server listen port |
-| `DATA_FILE` | `incidents.json` (local) / `/app/data/incidents.json` (Docker) | Path to the JSON persistence file |
+| `PORT` | `8080` | HTTP server listen port (`0.0.0.0:<PORT>`) |
+| `DATA_FILE` | `incidents.json` (binary) / `/app/data/incidents.json` (container) | Path to the JSON persistence file |
 
 ## Endpoints
 

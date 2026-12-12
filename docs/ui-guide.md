@@ -1,6 +1,6 @@
 # Dashboard UI Overview
 
-The web interface is served at `http://localhost:8080/` and styled in `web/static/css/style.css` using a dark slate theme (`#090d16` background with `#111827` cards) and color-coded severity/status badges.
+The web interface is served on `/` (default port `8080`) and styled in `web/static/css/style.css` using a dark slate theme (`#090d16` background with `#111827` cards) and color-coded severity/status badges.
 
 ## Layout Breakdown
 
@@ -32,3 +32,4 @@ The web interface is served at `http://localhost:8080/` and styled in `web/stati
 - **Report New Incident**: captures Title, Severity (`SEV-1`–`SEV-4`), Affected Microservice, On-Call Assignee, and Description, then submits `POST /api/incidents`.
 - **Update Incident Status**: allows changing Status, Severity, Assignee, and adding a Timeline Update Note via `PUT /api/incidents/{id}`.
 - **Endpoints Modal**: quick-reference links to test `/health`, `/ready`, `/metrics`, and `/api/incidents` directly in new tabs.
+
