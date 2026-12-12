@@ -1,0 +1,12 @@
+opsboard.exe
+incidents.json
+docs/
+*.md
+*.jpg
+.git
+.gitignore
+.vscode
+.idea
+Dockerfile
+.dockerignore
+

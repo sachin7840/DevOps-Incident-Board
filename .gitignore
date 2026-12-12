@@ -1,0 +1,20 @@
+# Compiled binaries
+opsboard
+opsboard.exe
+devops-board
+devops-board.exe
+*.exe
+
+# Runtime data
+incidents.json
+data/
+
+# Personal notes
+OpsBoard_Project-endto-end_Roadmap.md
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
